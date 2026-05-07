@@ -1,0 +1,534 @@
+/* ═══════════════════════════════════════
+   CHARACTER VISUAL EFFECTS
+   One effect per data-character-effect attribute.
+   Each effect uses only CSS + inline SVG in HTML.
+   No external images, no raster, no libraries.
+═══════════════════════════════════════ */
+
+/* ── Shared visual container ── */
+.char-visual {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--char-bg, var(--bg-primary));
+}
+
+/* ───────────────────────────────
+   CLAUDIA — Alien sound waves
+─────────────────────────────── */
+[data-character-effect="claudia"] .char-visual {
+  background: radial-gradient(ellipse at 60% 50%, rgba(141, 99, 255, 0.18) 0%, #05070B 65%);
+}
+
+[data-character-effect="claudia"] .char-visual::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(141,99,255,0.06) 0%, transparent 60%);
+  z-index: 0;
+}
+
+.wave-container {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wave-path {
+  position: absolute;
+  width: 100%;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.wave-path svg {
+  width: 100%;
+  display: block;
+}
+
+.wave-path:nth-child(1) { animation: wave-drift1 8s linear infinite; opacity: 0.9; }
+.wave-path:nth-child(2) { animation: wave-drift2 11s linear infinite; opacity: 0.7; }
+.wave-path:nth-child(3) { animation: wave-drift3 14s linear infinite; opacity: 0.5; }
+.wave-path:nth-child(4) { animation: wave-drift4 17s linear infinite; opacity: 0.3; }
+
+@keyframes wave-drift1 {
+  0%   { transform: translateY(-50%) scaleY(1); }
+  25%  { transform: translateY(-50%) scaleY(1.4); }
+  50%  { transform: translateY(-50%) scaleY(0.8); }
+  75%  { transform: translateY(-50%) scaleY(1.6); }
+  100% { transform: translateY(-50%) scaleY(1); }
+}
+@keyframes wave-drift2 {
+  0%   { transform: translateY(-50%) scaleY(0.9); }
+  33%  { transform: translateY(-50%) scaleY(1.5); }
+  66%  { transform: translateY(-50%) scaleY(0.7); }
+  100% { transform: translateY(-50%) scaleY(0.9); }
+}
+@keyframes wave-drift3 {
+  0%   { transform: translateY(-50%) scaleY(1.2); }
+  50%  { transform: translateY(-50%) scaleY(0.6); }
+  100% { transform: translateY(-50%) scaleY(1.2); }
+}
+@keyframes wave-drift4 {
+  0%   { transform: translateY(-50%) scaleY(0.8); }
+  40%  { transform: translateY(-50%) scaleY(1.8); }
+  80%  { transform: translateY(-50%) scaleY(0.5); }
+  100% { transform: translateY(-50%) scaleY(0.8); }
+}
+
+/* Glyph elements floating */
+.char-glyph {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: rgba(141, 99, 255, 0.5);
+  letter-spacing: 0.1em;
+  animation: glyph-float 6s ease-in-out infinite;
+}
+
+.char-glyph:nth-child(1)  { top: 15%; left: 10%; animation-duration: 7s; animation-delay: 0s; }
+.char-glyph:nth-child(2)  { top: 25%; right: 12%; animation-duration: 9s; animation-delay: -2s; }
+.char-glyph:nth-child(3)  { bottom: 20%; left: 8%; animation-duration: 8s; animation-delay: -4s; }
+.char-glyph:nth-child(4)  { bottom: 30%; right: 10%; animation-duration: 6s; animation-delay: -1s; }
+.char-glyph:nth-child(5)  { top: 50%; left: 5%; animation-duration: 10s; animation-delay: -3s; }
+.char-glyph:nth-child(6)  { top: 40%; right: 6%; animation-duration: 7.5s; animation-delay: -5s; }
+
+@keyframes glyph-float {
+  0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.4; }
+  33%       { transform: translateY(-12px) rotate(3deg); opacity: 0.7; }
+  66%       { transform: translateY(8px) rotate(-2deg); opacity: 0.3; }
+}
+
+/* ───────────────────────────────
+   LUCAS & AXIEL — ARGO-9 terminal
+─────────────────────────────── */
+[data-character-effect="lucas-axiel"] .char-visual {
+  background: #050a08;
+}
+
+[data-character-effect="lucas-axiel"] .char-visual::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(74,226,144,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(74,226,144,0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.argo-container {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.terminal-col {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: rgba(74, 226, 144, 0.5);
+  letter-spacing: 0.05em;
+  line-height: 1.8;
+  white-space: nowrap;
+}
+
+.terminal-col--left  { left: var(--space-sm); }
+.terminal-col--right { right: var(--space-sm); text-align: right; }
+
+.terminal-line {
+  display: block;
+  overflow: hidden;
+  width: 0;
+  animation: typewriter 0.4s steps(20, end) forwards;
+  border-right: 1px solid rgba(74,226,144,0.6);
+}
+
+.terminal-line:nth-child(1) { animation-delay: 0.2s; }
+.terminal-line:nth-child(2) { animation-delay: 0.7s; }
+.terminal-line:nth-child(3) { animation-delay: 1.2s; }
+.terminal-line:nth-child(4) { animation-delay: 1.7s; }
+.terminal-line:nth-child(5) { animation-delay: 2.2s; }
+
+@keyframes typewriter {
+  to { width: 100%; }
+}
+
+/* Eye blink */
+.argo-eye {
+  animation: eye-blink 2s ease-in-out infinite;
+}
+
+@keyframes eye-blink {
+  0%, 90%, 100% { rx: 5; ry: 5; }
+  95%           { rx: 5; ry: 1; }
+}
+
+/* ───────────────────────────────
+   JORGE & CUCHETE — Orbital chart
+─────────────────────────────── */
+[data-character-effect="jorge-cuchete"] .char-visual {
+  background: #030508;
+}
+
+[data-character-effect="jorge-cuchete"] .char-visual::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(232,237,242,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(232,237,242,0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.orbit-container {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.orbit-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.orbit-dot:nth-child(1) { animation: orbit-spin 60s linear infinite; }
+.orbit-dot:nth-child(2) { animation: orbit-spin 90s linear infinite reverse; }
+.orbit-dot:nth-child(3) { animation: orbit-spin 120s linear infinite; }
+
+@keyframes orbit-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.orbit-trail {
+  stroke-dashoffset: 1000;
+  animation: dash-trail 4s linear infinite;
+}
+
+@keyframes dash-trail {
+  to { stroke-dashoffset: 0; }
+}
+
+.orbit-equation {
+  position: absolute;
+  bottom: var(--space-md);
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: rgba(232, 237, 242, 0.3);
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+/* ───────────────────────────────
+   CANDS — Data dashboard
+─────────────────────────────── */
+[data-character-effect="cands"] .char-visual {
+  background: radial-gradient(ellipse at 40% 60%, rgba(51,209,255,0.06) 0%, #030a10 70%);
+}
+
+.dashboard-grid {
+  position: absolute;
+  inset: var(--space-sm);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto auto;
+  gap: var(--space-sm);
+  align-content: center;
+}
+
+.dash-panel {
+  padding: 10px 12px;
+  border: 1px solid rgba(51,209,255,0.2);
+  background: rgba(5,7,11,0.6);
+  position: relative;
+}
+
+.dash-panel:first-child {
+  grid-column: 1 / -1;
+}
+
+.dash-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: rgba(51,209,255,0.5);
+  margin-bottom: 6px;
+  display: block;
+}
+
+/* Progress bar */
+.dash-bar-track {
+  height: 4px;
+  background: rgba(51,209,255,0.1);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.dash-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, rgba(51,209,255,0.4), #33D1FF);
+  border-radius: 2px;
+  animation: bar-fluctuate 3s ease-in-out infinite;
+}
+
+@keyframes bar-fluctuate {
+  0%, 100% { width: 98%; opacity: 1; }
+  50%       { width: 95%; opacity: 0.85; }
+}
+
+/* Radar */
+.dash-radar {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  margin: 0 auto;
+}
+
+.radar-sweep {
+  transform-origin: 50% 50%;
+  animation: radar-rotate 4s linear infinite;
+}
+
+@keyframes radar-rotate {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* Streaming values */
+.dash-stream-val {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  color: var(--deep-cyan);
+  display: block;
+  text-align: center;
+  margin-top: 2px;
+}
+
+/* Line chart */
+.dash-linechart {
+  display: block;
+  width: 100%;
+}
+
+/* ───────────────────────────────
+   MACS — Cockpit visor
+─────────────────────────────── */
+[data-character-effect="macs"] .char-visual {
+  background: radial-gradient(ellipse at 50% 50%, rgba(91,122,157,0.08) 0%, #030608 70%);
+}
+
+.visor-container {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.visor-label {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: rgba(91,122,157,0.6);
+}
+
+.visor-label--top    { top: calc(50% - var(--visor-r, 120px) - 20px); left: 50%; transform: translateX(-50%); }
+.visor-label--bottom { bottom: calc(50% - var(--visor-r, 120px) - 20px); left: 50%; transform: translateX(-50%); }
+.visor-label--left   { left: calc(50% - var(--visor-r, 120px) - 60px); top: 50%; transform: translateY(-50%); }
+.visor-label--right  { right: calc(50% - var(--visor-r, 120px) - 60px); top: 50%; transform: translateY(-50%); }
+
+/* Heartline below visor */
+.visor-heartline {
+  position: absolute;
+  bottom: 20%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 200px;
+}
+
+.heartline-path {
+  stroke-dasharray: 500;
+  stroke-dashoffset: 0;
+  animation: heartline-beat 4s ease-in-out infinite;
+}
+
+@keyframes heartline-beat {
+  0%, 100% { d: path("M0,15 L60,15 L75,5 L90,25 L105,15 L200,15"); }
+  50%       { d: path("M0,15 L60,15 L68,2 L75,28 L82,2 L90,28 L97,15 L105,15 L200,15"); }
+}
+
+/* ───────────────────────────────
+   ELIAS — Ratified document
+─────────────────────────────── */
+[data-character-effect="elias"] .char-visual {
+  background: radial-gradient(ellipse at 50% 40%, rgba(201,169,97,0.06) 0%, #080704 80%);
+}
+
+.document-container {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.doc-sheet {
+  width: 60%;
+  max-width: 280px;
+  background: rgba(15,12,8,0.9);
+  border: 1px solid rgba(201,169,97,0.25);
+  padding: var(--space-md);
+  position: relative;
+  transform: rotate(1.5deg);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.6);
+}
+
+.doc-line {
+  height: 1px;
+  background: rgba(201,169,97,0.15);
+  margin-bottom: 10px;
+}
+
+.doc-line:nth-child(odd) { width: 100%; }
+.doc-line:nth-child(even) { width: 80%; }
+.doc-line:last-of-type { width: 60%; }
+
+.doc-stamp {
+  position: absolute;
+  top: -20px;
+  right: -20px;
+  transform: rotate(-12deg);
+  width: 70px;
+  height: 70px;
+}
+
+.doc-annotation {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: rgba(201,169,97,0.4);
+  letter-spacing: 0.05em;
+}
+
+.doc-annotation:nth-child(1) { top: 30%; left: 8%; transform: rotate(-2deg); }
+.doc-annotation:nth-child(2) { top: 50%; right: 6%; transform: rotate(3deg); }
+.doc-annotation:nth-child(3) { bottom: 20%; left: 12%; transform: rotate(1deg); }
+
+/* ───────────────────────────────
+   NANIN — Viewport + Jupiter + Coffee
+─────────────────────────────── */
+[data-character-effect="nanin"] .char-visual {
+  background: radial-gradient(ellipse at 70% 60%, rgba(242,139,48,0.1) 0%, #05070B 65%);
+}
+
+/* Júpiter lateral — reutiliza el estilo del Hero */
+.nanin-jupiter {
+  position: absolute;
+  right: -15%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 55%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: repeating-linear-gradient(
+    180deg,
+    #0a0503 0px,
+    #1a0e06 8px,
+    #2d1a0a 16px,
+    #8A4B2A 24px,
+    #5c3018 32px,
+    #F28B30 38px,
+    #c4722a 46px,
+    #7a3e16 54px,
+    #2d1a0a 62px,
+    #1a0e06 70px,
+    #0a0503 78px
+  );
+  box-shadow:
+    0 0 60px rgba(242,139,48,0.25),
+    0 0 120px rgba(242,139,48,0.1);
+  animation: jupiter-pulse 8s ease-in-out infinite;
+}
+
+/* Ship window frame */
+.nanin-window {
+  position: absolute;
+  left: var(--space-md);
+  top: 50%;
+  transform: translateY(-50%);
+  width: 45%;
+  aspect-ratio: 4/3;
+  border: 1.5px solid rgba(51,209,255,0.3);
+  border-radius: 12px;
+  box-shadow:
+    inset 0 0 40px rgba(5,7,11,0.8),
+    0 0 20px rgba(51,209,255,0.1);
+  overflow: hidden;
+}
+
+/* Coffee cup */
+.coffee-cup {
+  position: absolute;
+  bottom: var(--space-lg);
+  left: var(--space-md);
+  animation: coffee-drift 8s ease-in-out infinite;
+}
+
+@keyframes coffee-drift {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  25%       { transform: translate(4px, -6px) rotate(1deg); }
+  50%       { transform: translate(-2px, -10px) rotate(-1deg); }
+  75%       { transform: translate(6px, -4px) rotate(2deg); }
+}
+
+/* Steam above coffee */
+.steam-path {
+  animation: steam-rise 2.5s ease-out infinite;
+  stroke-dasharray: 30;
+  stroke-dashoffset: 30;
+}
+
+.steam-path:nth-child(2) { animation-delay: 0.8s; }
+.steam-path:nth-child(3) { animation-delay: 1.6s; }
+
+@keyframes steam-rise {
+  0%   { stroke-dashoffset: 30; opacity: 0; }
+  20%  { opacity: 0.6; }
+  80%  { opacity: 0.2; }
+  100% { stroke-dashoffset: -30; opacity: 0; }
+}
+
+/* Coffee particles */
+.coffee-particle {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(242, 139, 48, 0.4);
+  animation: particle-drift 5s ease-in-out infinite;
+}
+
+.coffee-particle:nth-child(1) { width: 4px; height: 4px; top: -10px; left: 10px; animation-delay: 0s; }
+.coffee-particle:nth-child(2) { width: 3px; height: 3px; top: -6px;  left: 20px; animation-delay: 1s; }
+.coffee-particle:nth-child(3) { width: 5px; height: 5px; top: -14px; left: 5px;  animation-delay: 2s; }
+.coffee-particle:nth-child(4) { width: 3px; height: 3px; top: -8px;  left: 28px; animation-delay: 3s; }
+
+@keyframes particle-drift {
+  0%   { transform: translate(0, 0); opacity: 0.6; }
+  50%  { transform: translate(-8px, -20px); opacity: 0.3; }
+  100% { transform: translate(4px, -40px); opacity: 0; }
+}

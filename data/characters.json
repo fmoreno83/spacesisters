@@ -1,98 +1,114 @@
 [
   {
-    "id": "nanin",
-    "name": "Nanin",
-    "role": "Líder / Visionaria",
-    "chapter": 3,
-    "color": "#F28B30",
-    "colorDark": "#8A4B2A",
-    "quote": "Yo no quiero trabajar más. Bastante he hecho ya colocándoos a todos.",
-    "bio": "Tuvo la idea. Reunió al equipo. Los colocó a todos. Su trabajo ahora: disfrutar del paseo.",
-    "elements": ["café", "júpiter", "humo", "visión"],
-    "image": null
+    "id": "claudia",
+    "chapter": "02",
+    "name": "CLAUDIA",
+    "role": "Embajadora · Lingüista alienígena",
+    "color": "#8D63FF",
+    "colorDark": "#2a1060",
+    "effect": "claudia",
+    "quote": "No dicen «hola». Dicen «por fin».",
+    "micro": "Pasó cuarenta horas sin dormir, rodeada de pantallas llenas de símbolos imposibles. Hasta que finalmente sonrió.",
+    "data": [
+      { "label": "LANG", "value": "NO HUMANO" },
+      { "label": "STATUS", "value": "DESCIFRADO" },
+      { "label": "ORIGEN", "value": "EUROPA" }
+    ]
   },
   {
-    "id": "macs",
-    "name": "Macs",
-    "role": "Pilota / Reflejos",
-    "chapter": 4,
-    "color": "#33D1FF",
-    "colorDark": "#0a4a5c",
-    "quote": "El Odisea VII no falla. Yo tampoco.",
-    "bio": "Cuando el cohete atravesó las nubes, Macs ni siquiera pestañeó. Eso es todo lo que necesitas saber.",
-    "elements": ["velocidad", "silencio", "pantallas", "adrenalina"],
-    "image": null
+    "id": "lucas-axiel",
+    "chapter": "03",
+    "name": "LUCAS & AXIEL",
+    "role": "Comunicaciones · IA / Robótica",
+    "color": "#4AE290",
+    "colorDark": "#0a2010",
+    "effect": "lucas-axiel",
+    "quote": "ARGO-9 no es un robot. Es un compañero. Si no lo puedo contar, no existe.",
+    "micro": "Lucas documentó todo desde el primer día. Axiel construyó a ARGO-9 de piezas recicladas. Juntos garantizaron que la misión tuviera voz y conciencia.",
+    "data": [
+      { "label": "UNIT", "value": "ARGO-9 v2.7" },
+      { "label": "SIGNAL", "value": "ACTIVO" },
+      { "label": "LOG", "value": "1.847 ENTRADAS" }
+    ]
+  },
+  {
+    "id": "jorge-cuchete",
+    "chapter": "04",
+    "name": "JORGE & CUCHETE",
+    "role": "Navegación · Logística",
+    "color": "#E8EDF2",
+    "colorDark": "#1a1f28",
+    "effect": "jorge-cuchete",
+    "quote": "Conozco el camino a Júpiter mejor que el camino a mi casa.",
+    "micro": "Jorge y Cuchete son inseparables. Uno calcula trayectorias. El otro cocina. A veces se intercambian los roles, y nadie nota la diferencia.",
+    "data": [
+      { "label": "RUTA", "value": "ÓPTIMA" },
+      { "label": "ΔV", "value": "8.4 KM/S" },
+      { "label": "ETA", "value": "612 DÍAS" }
+    ]
   },
   {
     "id": "cands",
-    "name": "Cands",
-    "role": "Científica / Datos",
-    "chapter": 5,
-    "color": "#8D63FF",
-    "colorDark": "#3a2060",
-    "quote": "Los datos no mienten. La gente sí. Por eso prefiero los datos.",
-    "bio": "Lee patrones donde otros ven ruido. La señal alienígena que nadie más escuchó: ella la encontró a las 3 AM un martes.",
-    "elements": ["datos", "señales", "patrones", "silencio"],
-    "image": null
-  },
-  {
-    "id": "claudia",
-    "name": "Claudia",
-    "role": "Ingeniera / Estructura",
-    "chapter": 6,
-    "color": "#E8EDF2",
-    "colorDark": "#2a3040",
-    "quote": "Si algo puede romperse, ya lo he arreglado antes de que lo pienses.",
-    "bio": "Construyó el sistema de soporte vital del Odisea VII en un garage en tres semanas. Dormía cuatro horas.",
-    "elements": ["metal", "herramientas", "precisión", "café frío"],
-    "image": null
-  },
-  {
-    "id": "axiel",
-    "name": "Axiel",
-    "role": "IA / Robótica",
-    "chapter": 7,
+    "chapter": "05",
+    "name": "CANDS",
+    "role": "Científica · Análisis de datos",
     "color": "#33D1FF",
-    "colorDark": "#0a2a3a",
-    "quote": "ARGO-9 no es un robot. Es un compañero. Hay diferencia.",
-    "bio": "Construyó a ARGO-9 de piezas recicladas y modelos de lenguaje. El robot resultó tener más personalidad que previsto.",
-    "elements": ["código", "circuitos", "ARGO-9", "empatía"],
-    "image": null
+    "colorDark": "#041520",
+    "effect": "cands",
+    "quote": "Los datos no mienten. La gente sí. Por eso prefiero los datos.",
+    "micro": "Lee patrones donde otros ven ruido. La señal alienígena que nadie más escuchó: ella la encontró a las 3 AM un martes, con el café frío.",
+    "data": [
+      { "label": "SEÑAL", "value": "ACTIVA" },
+      { "label": "PATRÓN", "value": "NO ALEATORIO" },
+      { "label": "ORIGEN", "value": "DESCONOCIDO" }
+    ]
   },
   {
-    "id": "lucas",
-    "name": "Lucas",
-    "role": "Comunicaciones / Voz",
-    "chapter": 8,
-    "color": "#F28B30",
-    "colorDark": "#4a2a0a",
-    "quote": "Si no lo puedo contar, no existe. Y esto tiene que existir.",
-    "bio": "Documentó todo desde el primer día. Los archivos de Lucas son la razón por la que esta historia se puede contar.",
-    "elements": ["palabras", "cámara", "señal", "memoria"],
-    "image": null
-  },
-  {
-    "id": "jorge",
-    "name": "Jorge",
-    "role": "Navegación / Cuchete",
-    "chapter": 9,
-    "color": "#8A4B2A",
-    "colorDark": "#2a1008",
-    "quote": "Conozco el camino a Júpiter mejor que el camino a mi casa.",
-    "bio": "Jorge y Cuchete son inseparables. Uno calcula trayectorias. El otro cocina. A veces se intercambian los roles.",
-    "elements": ["mapas", "estrellas", "intuición", "comida"],
-    "image": null
+    "id": "macs",
+    "chapter": "06",
+    "name": "MACS",
+    "role": "Pilota · Reflejos",
+    "color": "#5B7A9D",
+    "colorDark": "#0a1220",
+    "effect": "macs",
+    "quote": "El Odisea VII no falla. Yo tampoco.",
+    "micro": "Cuando el cohete atravesó las nubes, Macs ni siquiera pestañeó. Eso es todo lo que necesitas saber sobre ella.",
+    "data": [
+      { "label": "PITCH", "value": "0.0°" },
+      { "label": "YAW", "value": "0.0°" },
+      { "label": "ROLL", "value": "0.0°" }
+    ]
   },
   {
     "id": "elias",
-    "name": "Elias",
-    "role": "Sistemas / Sombra",
-    "chapter": 10,
-    "color": "#8D63FF",
-    "colorDark": "#2a1a50",
+    "chapter": "07",
+    "name": "ELIAS",
+    "role": "Sistemas · Sombra",
+    "color": "#C9A961",
+    "colorDark": "#1a1408",
+    "effect": "elias",
     "quote": "La misión no falla porque yo no duermo.",
-    "bio": "Nadie sabe exactamente qué hace Elias. Pero cuando algo falla a las 4 AM en el sistema de propulsión, Elias ya lo ha visto venir.",
-    "elements": ["sistemas", "noche", "vigilancia", "café"],
-    "image": null
+    "micro": "Nadie sabe exactamente qué hace Elias. Pero cuando algo falla a las 4 AM en el sistema de propulsión, Elias ya lo ha visto venir.",
+    "data": [
+      { "label": "UPTIME", "value": "100%" },
+      { "label": "ALERTAS", "value": "0 ACTIVAS" },
+      { "label": "ÚLTIMA REV.", "value": "00:00:04" }
+    ]
+  },
+  {
+    "id": "nanin",
+    "chapter": "08",
+    "name": "NANIN",
+    "role": "Líder · Visionaria",
+    "color": "#F28B30",
+    "colorDark": "#2a1204",
+    "effect": "nanin",
+    "quote": "Yo no quiero trabajar más. Bastante he hecho ya colocándoos a todos.",
+    "micro": "Tuvo la idea. Reunió al equipo. Los colocó a todos. Su trabajo ahora: disfrutar del paseo con una taza de café frente a Júpiter.",
+    "data": [
+      { "label": "MISIÓN", "value": "ODISEA VII" },
+      { "label": "ROL", "value": "FUNDADORA" },
+      { "label": "CAFÉ", "value": "N.º 847" }
+    ]
   }
 ]
