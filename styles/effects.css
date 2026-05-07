@@ -1,0 +1,151 @@
+/* ── Grain overlay ── */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: var(--z-fx);
+  opacity: 0.04;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+}
+
+/* ── Vignette overlay ── */
+.vignette-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: calc(var(--z-fx) - 1);
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    transparent 40%,
+    rgba(5, 7, 11, 0.55) 75%,
+    rgba(5, 7, 11, 0.85) 100%
+  );
+}
+
+/* ── CRT Scanlines (opt-in via .crt class) ── */
+.crt::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 2px,
+    rgba(0, 0, 0, 0.08) 2px,
+    rgba(0, 0, 0, 0.08) 4px
+  );
+  z-index: var(--z-fx);
+}
+
+/* ── Glow utilities ── */
+.glow-amber {
+  text-shadow:
+    0 0 10px rgba(242, 139, 48, 0.7),
+    0 0 30px rgba(242, 139, 48, 0.4),
+    0 0 60px rgba(242, 139, 48, 0.2);
+  filter: drop-shadow(0 0 8px rgba(242, 139, 48, 0.5));
+}
+
+.glow-cyan {
+  text-shadow:
+    0 0 10px rgba(51, 209, 255, 0.7),
+    0 0 30px rgba(51, 209, 255, 0.4),
+    0 0 60px rgba(51, 209, 255, 0.15);
+  filter: drop-shadow(0 0 8px rgba(51, 209, 255, 0.5));
+}
+
+.glow-cyan-box {
+  box-shadow:
+    0 0 10px rgba(51, 209, 255, 0.3),
+    0 0 30px rgba(51, 209, 255, 0.15),
+    0 0 60px rgba(51, 209, 255, 0.05);
+}
+
+.glow-amber-box {
+  box-shadow:
+    0 0 15px rgba(242, 139, 48, 0.4),
+    0 0 40px rgba(242, 139, 48, 0.2),
+    0 0 80px rgba(242, 139, 48, 0.08);
+}
+
+/* ── Parallax elements ── */
+[data-parallax] {
+  will-change: transform;
+}
+
+/* ── Fade-in animation classes ── */
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.8s var(--ease-cinematic),
+    transform 0.8s var(--ease-cinematic);
+}
+
+.fade-in.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Staggered children ── */
+.stagger-children > * {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.6s var(--ease-cinematic),
+    transform 0.6s var(--ease-cinematic);
+}
+
+.stagger-children.is-visible > *:nth-child(1) { transition-delay: 0ms; }
+.stagger-children.is-visible > *:nth-child(2) { transition-delay: 100ms; }
+.stagger-children.is-visible > *:nth-child(3) { transition-delay: 200ms; }
+.stagger-children.is-visible > *:nth-child(4) { transition-delay: 300ms; }
+.stagger-children.is-visible > * { opacity: 1; transform: translateY(0); }
+
+/* ── Jupiter glow pulse ── */
+@keyframes jupiter-pulse {
+  0%, 100% { box-shadow: 0 0 60px rgba(242, 139, 48, 0.25), 0 0 120px rgba(242, 139, 48, 0.1); }
+  50% { box-shadow: 0 0 80px rgba(242, 139, 48, 0.35), 0 0 160px rgba(242, 139, 48, 0.15); }
+}
+
+/* ── Nebula drift ── */
+@keyframes nebula-drift {
+  0% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(180deg) scale(1.05); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+/* ── Star drift ── */
+@keyframes star-drift {
+  from { transform: translateX(0); }
+  to { transform: translateX(-30px); }
+}
+
+/* ── Scroll indicator pulse ── */
+@keyframes scroll-line {
+  0% { transform: scaleY(0); transform-origin: top; opacity: 1; }
+  50% { transform: scaleY(1); transform-origin: top; opacity: 1; }
+  51% { transform: scaleY(1); transform-origin: bottom; opacity: 1; }
+  100% { transform: scaleY(0); transform-origin: bottom; opacity: 0.5; }
+}
+
+/* ── Flash overlay ── */
+.flash-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.3);
+  pointer-events: none;
+  z-index: calc(var(--z-fx) + 5);
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.flash-overlay.active {
+  opacity: 1;
+  transition: opacity 0.05s ease;
+}

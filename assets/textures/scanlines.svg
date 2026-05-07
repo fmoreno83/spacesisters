@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="4" height="4">
+  <desc>data-placeholder=true</desc>
+  <rect width="4" height="2" fill="rgba(0,0,0,0.08)"/>
+  <rect y="2" width="4" height="2" fill="transparent"/>
+</svg>

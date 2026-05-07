@@ -1,0 +1,145 @@
+/* HUD Panel — base container */
+.hud-panel {
+  position: relative;
+  background: rgba(5, 7, 11, 0.7);
+  border: 1px solid rgba(51, 209, 255, 0.3);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  clip-path: polygon(
+    0 12px,
+    12px 0,
+    calc(100% - 12px) 0,
+    100% 12px,
+    100% calc(100% - 12px),
+    calc(100% - 12px) 100%,
+    12px 100%,
+    0 calc(100% - 12px)
+  );
+  box-shadow:
+    0 0 0 1px rgba(51, 209, 255, 0.05),
+    0 0 20px rgba(51, 209, 255, 0.08),
+    inset 0 0 20px rgba(5, 7, 11, 0.5);
+  padding: var(--space-sm) var(--space-md);
+}
+
+/* HUD Corner brackets — drawn with pseudo-elements */
+.hud-corner {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  pointer-events: none;
+}
+
+.hud-corner-tl {
+  top: 0;
+  left: 0;
+  border-top: 1.5px solid var(--deep-cyan);
+  border-left: 1.5px solid var(--deep-cyan);
+}
+
+.hud-corner-tr {
+  top: 0;
+  right: 0;
+  border-top: 1.5px solid var(--deep-cyan);
+  border-right: 1.5px solid var(--deep-cyan);
+}
+
+.hud-corner-bl {
+  bottom: 0;
+  left: 0;
+  border-bottom: 1.5px solid var(--deep-cyan);
+  border-left: 1.5px solid var(--deep-cyan);
+}
+
+.hud-corner-br {
+  bottom: 0;
+  right: 0;
+  border-bottom: 1.5px solid var(--deep-cyan);
+  border-right: 1.5px solid var(--deep-cyan);
+}
+
+/* HUD corners animation — reveal from corner */
+.hud-corner {
+  clip-path: inset(0 100% 100% 0);
+  transition: clip-path 0.8s var(--ease-cinematic);
+}
+
+.hud-corners-visible .hud-corner-tl {
+  clip-path: inset(0 0% 0% 0);
+}
+.hud-corners-visible .hud-corner-tr {
+  clip-path: inset(0 0% 0% 0);
+}
+.hud-corners-visible .hud-corner-bl {
+  clip-path: inset(0 0% 0% 0);
+}
+.hud-corners-visible .hud-corner-br {
+  clip-path: inset(0 0% 0% 0);
+}
+
+/* HUD Label */
+.hud-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--deep-cyan);
+  opacity: 0.8;
+}
+
+/* HUD Line */
+.hud-line {
+  display: block;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(51, 209, 255, 0.6) 20%,
+    rgba(51, 209, 255, 0.6) 80%,
+    transparent
+  );
+  margin: var(--space-xs) 0;
+}
+
+/* HUD Data block */
+.hud-data {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.hud-data__label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: rgba(51, 209, 255, 0.5);
+}
+
+.hud-data__value {
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  color: var(--nebula-white);
+  letter-spacing: 0.05em;
+}
+
+/* Corner overlay wrappers for sections */
+.hud-corners-wrap {
+  position: absolute;
+  inset: var(--space-sm);
+  pointer-events: none;
+  z-index: var(--z-hud);
+}
+
+/* Blinking cursor for terminal feel */
+.hud-cursor::after {
+  content: '▊';
+  animation: blink 1.2s step-end infinite;
+  color: var(--deep-cyan);
+  opacity: 0.8;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 0.8; }
+  50% { opacity: 0; }
+}

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" fill="none">
+  <desc>data-placeholder=true</desc>
+  <!-- Central body -->
+  <circle cx="100" cy="100" r="8" fill="#F28B30" opacity="0.8"/>
+  <!-- Orbit 1 -->
+  <ellipse cx="100" cy="100" rx="40" ry="20" stroke="#33D1FF" stroke-width="0.8" opacity="0.6" transform="rotate(-20 100 100)"/>
+  <circle cx="140" cy="100" r="4" fill="#33D1FF" opacity="0.8" transform="rotate(-20 100 100)"/>
+  <!-- Orbit 2 -->
+  <ellipse cx="100" cy="100" rx="65" ry="35" stroke="#33D1FF" stroke-width="0.8" opacity="0.4" transform="rotate(10 100 100)"/>
+  <circle cx="165" cy="100" r="5" fill="#E8EDF2" opacity="0.6" transform="rotate(10 100 100)"/>
+  <!-- Orbit 3 -->
+  <ellipse cx="100" cy="100" rx="88" ry="50" stroke="#F28B30" stroke-width="0.8" opacity="0.3" transform="rotate(35 100 100)"/>
+  <circle cx="188" cy="100" r="6" fill="#F28B30" opacity="0.7" transform="rotate(35 100 100)"/>
+  <!-- Dashed detail tick marks -->
+  <line x1="100" y1="4" x2="100" y2="12" stroke="#33D1FF" stroke-width="0.8" opacity="0.4"/>
+  <line x1="100" y1="188" x2="100" y2="196" stroke="#33D1FF" stroke-width="0.8" opacity="0.4"/>
+  <line x1="4" y1="100" x2="12" y2="100" stroke="#33D1FF" stroke-width="0.8" opacity="0.4"/>
+  <line x1="188" y1="100" x2="196" y2="100" stroke="#33D1FF" stroke-width="0.8" opacity="0.4"/>
+</svg>

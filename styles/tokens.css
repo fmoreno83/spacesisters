@@ -1,0 +1,48 @@
+:root {
+  /* Paleta core */
+  --space-black: #05070B;
+  --jupiter-amber: #F28B30;
+  --deep-cyan: #33D1FF;
+  --nebula-white: #E8EDF2;
+  --rust-copper: #8A4B2A;
+  --plasma-violet: #8D63FF;
+
+  /* Variantes funcionales */
+  --bg-primary: var(--space-black);
+  --bg-elevated: #0B0E14;
+  --text-primary: var(--nebula-white);
+  --text-muted: rgba(232, 237, 242, 0.6);
+  --accent-warm: var(--jupiter-amber);
+  --accent-cool: var(--deep-cyan);
+
+  /* Tipografía */
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+  --font-body: 'Inter', sans-serif;
+
+  /* Escala tipográfica fluida */
+  --fs-hero: clamp(3rem, 10vw, 8rem);
+  --fs-h1: clamp(2rem, 5vw, 4rem);
+  --fs-h2: clamp(1.5rem, 3vw, 2.5rem);
+  --fs-body: clamp(1rem, 1.2vw, 1.125rem);
+  --fs-mono: 0.8125rem;
+
+  /* Espaciado */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 2rem;
+  --space-lg: 4rem;
+  --space-xl: 8rem;
+
+  /* Motion */
+  --ease-cinematic: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-slow: 1.2s;
+  --duration-med: 0.6s;
+
+  /* Layers */
+  --z-bg: 0;
+  --z-scene: 10;
+  --z-hud: 20;
+  --z-text: 30;
+  --z-fx: 40;
+}

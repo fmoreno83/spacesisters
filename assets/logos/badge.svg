@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" fill="none">
+  <desc>data-placeholder=true</desc>
+  <!-- Outer amber ring -->
+  <circle cx="100" cy="100" r="94" stroke="#F28B30" stroke-width="2"/>
+  <!-- Inner cyan ring -->
+  <circle cx="100" cy="100" r="82" stroke="#33D1FF" stroke-width="1.5"/>
+  <!-- Dashed detail ring -->
+  <circle cx="100" cy="100" r="88" stroke="#33D1FF" stroke-width="0.5" stroke-dasharray="3 4" opacity="0.5"/>
+
+  <!-- Curved text: SPACE SISTERS (top arc) -->
+  <defs>
+    <path id="top-arc" d="M 20,100 A 80,80 0 0,1 180,100"/>
+    <path id="bottom-arc" d="M 30,110 A 78,78 0 0,0 170,110"/>
+  </defs>
+  <text font-family="'IBM Plex Mono', monospace" font-size="12" fill="#E8EDF2" letter-spacing="5" font-weight="500">
+    <textPath href="#top-arc" startOffset="8%">SPACE SISTERS</textPath>
+  </text>
+  <text font-family="'IBM Plex Mono', monospace" font-size="10" fill="#F28B30" letter-spacing="4" font-weight="400">
+    <textPath href="#bottom-arc" startOffset="10%">ODISEA VII · 2031</textPath>
+  </text>
+
+  <!-- Central rocket (simplified) -->
+  <!-- Body -->
+  <rect x="92" y="60" width="16" height="52" rx="2" stroke="#E8EDF2" stroke-width="1.5"/>
+  <!-- Nose cone -->
+  <path d="M92 60 L100 42 L108 60 Z" stroke="#F28B30" stroke-width="1.5"/>
+  <!-- Left fin -->
+  <path d="M92 100 L82 116 L92 112 Z" stroke="#33D1FF" stroke-width="1.5"/>
+  <!-- Right fin -->
+  <path d="M108 100 L118 116 L108 112 Z" stroke="#33D1FF" stroke-width="1.5"/>
+  <!-- Window -->
+  <circle cx="100" cy="78" r="5" stroke="#33D1FF" stroke-width="1"/>
+  <!-- Exhaust glow -->
+  <ellipse cx="100" cy="116" rx="5" ry="8" stroke="#F28B30" stroke-width="1" opacity="0.6"/>
+</svg>
